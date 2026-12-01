@@ -91,3 +91,11 @@ The following detailed documents are in Chinese:
 - [Feature reuse example](examples/feature-reuse.md), [troubleshooting example](examples/bug-investigation.md), and [offline example](examples/offline-report.md)
 
 Released under the [MIT License](LICENSE). Retain `LICENSE` and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) with the skill. The sole distribution source is `skills/reuse-scout/`; any ignored `.agents/skills/reuse-scout/` copy in this repository is a local installation.
+
+## Command-line usage
+
+Compare evidence for hard requirements with `python skills/reuse-scout/scripts/compare_candidates.py matrix.json`. Each pass or fail needs a source reference. An omitted check remains open. The command prints a JSON decision and missing requirements for each candidate. Example input:
+
+```json
+{"required":["offline"],"candidates":[{"name":"demo","checks":{"offline":{"result":"pass","source":"tests/test_offline.py"}}}]}
+```
