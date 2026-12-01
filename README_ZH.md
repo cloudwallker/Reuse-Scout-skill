@@ -77,3 +77,11 @@ Codex 通过 openai.yaml 的 `policy.allow_implicit_invocation: false` 声明手
 - [设计](docs/DESIGN.md)、[更新记录](CHANGELOG.md)、[功能示例](examples/feature-reuse.md)、[故障示例](examples/bug-investigation.md)、[离线示例](examples/offline-report.md)
 
 MIT 许可，随包保留 [LICENSE](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。唯一分发源是 `skills/reuse-scout/`；本仓库 `.agents/skills/reuse-scout/` 是忽略的本地安装副本，不随源更新自动变化。
+
+## 命令行用法
+
+使用 `python skills/reuse-scout/scripts/compare_candidates.py matrix.json` 离线对照候选的硬性条件。通过与失败都需要来源，省略的检查会单独列为待核实。示例输入如下。
+
+```json
+{"required":["offline"],"candidates":[{"name":"demo","checks":{"offline":{"result":"pass","source":"tests/test_offline.py"}}}]}
+```
