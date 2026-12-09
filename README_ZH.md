@@ -77,3 +77,9 @@ Codex 通过 openai.yaml 的 `policy.allow_implicit_invocation: false` 声明手
 - [设计](docs/DESIGN.md)、[更新记录](CHANGELOG.md)、[功能示例](examples/feature-reuse.md)、[故障示例](examples/bug-investigation.md)、[离线示例](examples/offline-report.md)
 
 MIT 许可，随包保留 [LICENSE](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。唯一分发源是 `skills/reuse-scout/`；本仓库 `.agents/skills/reuse-scout/` 是忽略的本地安装副本，不随源更新自动变化。
+
+搜索之前可核对下一批操作是否超额。三个数字依次代表查询次数、详情读取次数、深入评估的不同候选数。离线模式限已有材料。
+
+```console
+python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2 1
+```
