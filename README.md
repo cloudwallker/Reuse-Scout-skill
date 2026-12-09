@@ -91,3 +91,9 @@ The following detailed documents are in Chinese:
 - [Feature reuse example](examples/feature-reuse.md), [troubleshooting example](examples/bug-investigation.md), and [offline example](examples/offline-report.md)
 
 Released under the [MIT License](LICENSE). Retain `LICENSE` and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) with the skill. The sole distribution source is `skills/reuse-scout/`; any ignored `.agents/skills/reuse-scout/` copy in this repository is a local installation.
+
+Preview the next search batch against a mode budget. Supply query, detail-read and distinct-candidate counts in that order. In offline mode candidates must come from existing materials.
+
+```console
+python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2 1
+```
