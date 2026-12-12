@@ -109,3 +109,5 @@ Compare evidence for hard requirements with `python skills/reuse-scout/scripts/c
 ```json
 {"required":["offline"],"candidates":[{"name":"demo","checks":{"offline":{"result":"pass","source":"tests/test_offline.py"}}}]}
 ```
+
+Add `--evidence-queue` to `compare_candidates.py matrix.json` to group outstanding checks by requirement. Only candidates without a failed requirement appear. All existing checks still need valid sources. An empty object means no pending research, even when every candidate was excluded.

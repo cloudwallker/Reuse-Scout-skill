@@ -95,3 +95,5 @@ python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2
 ```json
 {"required":["offline"],"candidates":[{"name":"demo","checks":{"offline":{"result":"pass","source":"tests/test_offline.py"}}}]}
 ```
+
+给 `compare_candidates.py matrix.json` 加 `--evidence-queue`，按硬性要求列出仍待补证的候选。已存在失败项的候选不会进入队列，所有既有检查仍须提供有效来源。空对象仅表示没有待补证项，也可能是全部候选都已淘汰。
