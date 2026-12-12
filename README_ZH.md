@@ -85,3 +85,5 @@ python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2
 ```
 
 预览结果中的 `max_batches` 表示剩余额度还够执行几轮完整计划，`limiting_metrics` 列出限制轮数的指标。计划不消耗任何有限额度时，轮数显示为 `null`。
+
+运行 `budget.py --mode quick --used 2 0 0 --plan 2 0 1 --compare`，可在同一已用额度下比较 quick、standard 和 deep，找出能容纳该计划的最小在线模式。没有合适的模式时返回 null。退出码仍按原模式判断，不执行网络查询。

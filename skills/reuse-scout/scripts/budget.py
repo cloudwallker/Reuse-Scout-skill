@@ -35,11 +35,20 @@ def main():
     parser.add_argument("--mode", choices=LIMITS, default="standard")
     parser.add_argument("--used", nargs=3, type=int, metavar=("QUERIES", "DETAILS", "CANDIDATES"), default=(0, 0, 0))
     parser.add_argument("--plan", nargs=3, type=int, metavar=("QUERIES", "DETAILS", "CANDIDATES"), required=True)
+    parser.add_argument("--compare", action="store_true",
+                        help="Show which online modes fit without changing the selected mode")
     args = parser.parse_args()
     try:
         result = preview(args.mode, args.used, args.plan)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.compare:
+        choices = {}
+        for mode in ("quick", "standard", "deep"):
+            candidate = preview(mode, args.used, args.plan)
+            choices[mode] = {key: candidate[key] for key in ("fits", "exceeded", "max_batches")}
+        result["online_modes"] = choices
+        result["smallest_fitting_mode"] = next((key for key, data in choices.items() if data["fits"]), None)
     print(json.dumps(result, indent=2))
     return 0 if result["fits"] else 1
 
