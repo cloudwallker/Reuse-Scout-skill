@@ -83,3 +83,5 @@ MIT 许可，随包保留 [LICENSE](LICENSE) 和 [第三方声明](THIRD_PARTY_N
 ```console
 python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2 1
 ```
+
+预览结果中的 `max_batches` 表示剩余额度还够执行几轮完整计划，`limiting_metrics` 列出限制轮数的指标。计划不消耗任何有限额度时，轮数显示为 `null`。

@@ -7,17 +7,27 @@ METRICS = ("queries", "details", "candidates")
 
 
 def preview(mode, used, planned):
-    if any(n < 0 for n in (*used, *planned)):
+    if len(used) != len(METRICS) or len(planned) != len(METRICS):
+        raise ValueError("Supply query, detail and candidate counts for each batch")
+    if any(type(n) is not int or n < 0 for n in (*used, *planned)):
         raise ValueError("Counts must be nonnegative")
     metrics = {}
     exceeded = []
+    capacities = {}
     for key, cap, previous, batch in zip(METRICS, LIMITS[mode], used, planned):
         after = previous + batch
         metrics[key] = {"used": previous, "planned": batch, "limit": cap,
                         "remaining_after_batch": None if cap is None else cap - after}
+        if cap is not None and batch:
+            capacities[key] = max(0, cap - previous) // batch
         if cap is not None and after > cap:
             exceeded.append(key)
-    return {"mode": mode, "fits": not exceeded, "exceeded": exceeded, "metrics": metrics}
+    over_budget = [k for k, item in metrics.items()
+                   if item["limit"] is not None and item["used"] > item["limit"]]
+    batches = 0 if over_budget else min(capacities.values(), default=None)
+    return {"mode": mode, "fits": not exceeded, "exceeded": exceeded, "metrics": metrics,
+            "max_batches": batches,
+            "limiting_metrics": over_budget or [k for k, n in capacities.items() if n == batches]}
 
 
 def main():

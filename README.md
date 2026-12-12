@@ -97,3 +97,5 @@ Preview the next search batch against a mode budget. Supply query, detail-read a
 ```console
 python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2 1
 ```
+
+The preview also reports how many complete batches fit the remaining budget (`max_batches`) and which limits bind (`limiting_metrics`). A null count means the plan consumes no capped resource.
