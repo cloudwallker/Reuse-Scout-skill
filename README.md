@@ -101,3 +101,11 @@ python skills/reuse-scout/scripts/budget.py --mode quick --used 2 3 1 --plan 1 2
 The preview also reports how many complete batches fit the remaining budget (`max_batches`) and which limits bind (`limiting_metrics`). A null count means the plan consumes no capped resource.
 
 Run `budget.py --mode quick --used 2 0 0 --plan 2 0 1 --compare` to compare the same workload against quick, standard and deep. The output identifies the smallest online mode that fits, or null. The exit code still reflects the selected mode. No queries run.
+
+## Command-line usage
+
+Compare evidence for hard requirements with `python skills/reuse-scout/scripts/compare_candidates.py matrix.json`. Each pass or fail needs a source reference. An omitted check remains open. The command prints a JSON decision and missing requirements for each candidate. Example input:
+
+```json
+{"required":["offline"],"candidates":[{"name":"demo","checks":{"offline":{"result":"pass","source":"tests/test_offline.py"}}}]}
+```

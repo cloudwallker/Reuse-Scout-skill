@@ -78,3 +78,5 @@ metadata:
 
 调用策略和搜索预算是宿主支持的策略与模型行为约束，不是独立权限沙箱或程序级硬限额。
 参考关系与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [LICENSE](LICENSE)。
+
+候选有明确硬约束时，可用随包脚本 `python scripts/compare_candidates.py matrix.json` 离线比较。为已核验项记录 pass 或 fail 及直接来源，未核验项留空。
